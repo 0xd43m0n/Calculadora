@@ -1,49 +1,57 @@
 # Calculadora em C com GTK
 
-Este é um projeto de uma calculadora simples criada em C usando a biblioteca GTK para a interface gráfica.
+![CI](https://github.com/handyman0/Calculadora/actions/workflows/ci.yml/badge.svg)
+
+Calculadora simples em C com interface gráfica GTK 3. A lógica de cálculo fica
+isolada da interface (`src/calc_core.c`) e é coberta por testes automatizados.
 
 ## Funcionalidades
 
-- Realiza operações básicas de adição, subtração, multiplicação e divisão.
-- Aceita entrada numérica e pontos decimais.
-- Limpa a entrada e o cálculo com o botão 'C'.
-- Mostra o resultado na interface gráfica.
+- Soma, subtração, multiplicação e divisão **com precedência** (`2+3x4 = 14`)
+- Decimais e números negativos (`-5x-2 = 10`)
+- **Reaproveita o resultado**: depois de `=`, um operador continua a conta com
+  o resultado (precisão total, sem arredondar o que está na tela); um dígito começa conta nova
+- `=` repetido repete a última operação (`2+3==` → 8)
+- `±` troca o sinal, `%` divide por 100, `⌫` apaga o último dígito, `C` limpa tudo
+- Divisão por zero e overflow mostram `Erro` até apertar `C`
+- Suporte a teclado (dígitos, `+ - * /`, `%`, `Enter`, `Backspace`, `Esc`)
+
+## Estrutura
+
+```
+src/calc_core.[ch]   lógica da calculadora (sem dependência de GTK)
+src/main.c           interface GTK
+tests/test_calc.c    testes da lógica
+Makefile             build e testes
+```
 
 ## Pré-requisitos
 
-- GTK: Certifique-se de ter a biblioteca GTK instalada no seu sistema.
+- `gcc`, `make`, `pkg-config`
+- GTK 3 (Debian/Ubuntu: `sudo apt install libgtk-3-dev`)
 
-## Como executar
+## Como usar
 
-1. Clone este repositório:
+```bash
+git clone https://github.com/handyman0/Calculadora.git
+cd Calculadora
+make          # compila
+./calc        # executa
+make test     # roda os testes (com AddressSanitizer/UBSan)
+```
 
-   ```bash
-   git clone https://github.com/handyman0/Calculadora.git
-   ```
+## Testes
 
-2. Navegue até o diretório do projeto:
-
-   ```bash
-   cd calculadora
-   ```
-
-3. Compile o código:
-
-   ```bash
-   gcc CalculadoraemC.c -o calc `pkg-config --cflags --libs gtk+-3.0`
-   ```
-
-4. Execute o programa:
-
-   ```bash
-   ./calc
-   ```
+`make test` roda ~2,7 milhões de verificações: casos fixos, 300 mil expressões
+aleatórias comparadas com um avaliador de referência independente, 100 mil
+sequências que reaproveitam o resultado, casos extremos (overflow, 100 mil
+operações seguidas, `=` repetido) e fuzz de teclas aleatórias.
 
 ## Contribuições
 
-Contribuições são bem-vindas! Se você deseja contribuir para este projeto, por favor, abra um PR (Pull Request) explicando as mudanças propostas.
+Contribuições são bem-vindas! Abra um Pull Request explicando as mudanças.
+O CI roda `make test` e `make calc` a cada push.
 
 ## Licença
 
-Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-```
+MIT — veja [LICENSE](LICENSE).
