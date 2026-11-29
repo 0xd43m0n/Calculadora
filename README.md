@@ -1,5 +1,7 @@
 # Calculadora em C com GTK
 
+![CI](https://github.com/handyman0/Calculadora/actions/workflows/ci.yml/badge.svg)
+
 Calculadora simples em C com interface gráfica GTK 3. A lógica de cálculo fica
 isolada da interface (`src/calc_core.c`) e é coberta por testes automatizados.
 
@@ -48,6 +50,7 @@ operações seguidas, `=` repetido) e fuzz de teclas aleatórias.
 ## Contribuições
 
 Contribuições são bem-vindas! Abra um Pull Request explicando as mudanças.
+O CI roda `make test` e `make calc` a cada push.
 
 ## Licença
 
